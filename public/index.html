@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terakoya — Belajar Bahasa Jepang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ===== LAYAR LOGIN ===== -->
+<div id="authScreen">
+  <div class="auth-box">
+    <h1 class="jp mincho">寺子屋</h1>
+    <p class="auth-sub">Terakoya — Belajar Bahasa Jepang</p>
+
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active">Masuk</button>
+      <button id="tabRegister">Daftar Akun</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <input type="text" id="loginUsername" placeholder="Username" autocomplete="username" required>
+      <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+      <div class="auth-error" id="loginError"></div>
+      <button type="submit" class="btn btn-block">Masuk</button>
+    </form>
+
+    <form id="registerForm" class="auth-form hidden">
+      <input type="text" id="regUsername" placeholder="Username (3-20 karakter)" autocomplete="username" required>
+      <input type="password" id="regPassword" placeholder="Password (min. 6 karakter)" autocomplete="new-password" required>
+      <div class="auth-error" id="registerError"></div>
+      <button type="submit" class="btn btn-block">Buat Akun &amp; Mulai</button>
+    </form>
+
+    <p class="auth-note">Progres tersimpan lokal di server ini — tidak ada data yang keluar dari jaringanmu.</p>
+  </div>
+</div>
+
+<!-- ===== APLIKASI UTAMA ===== -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="row between">
+      <div>
+        <h1 class="jp">寺子屋 <span class="app-subtitle">Terakoya</span></h1>
+        <p>Belajar bahasa Jepang dari nol sampai N2</p>
+      </div>
+      <div class="header-right">
+        <div class="streak-badge" id="streakBadge" title="Streak belajar">
+          <span class="streak-emoji" id="streakEmoji">🔥</span><span id="streakCount">0</span>
+        </div>
+        <button class="icon-btn" id="logoutBtn" title="Keluar">⏻</button>
+      </div>
+    </div>
+    <div class="goal">
+      <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
+      <span class="goal-text" id="goalText"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="mainTabs"></nav>
+
+  <main id="mainContent"></main>
+</div>
+
+<script src="/data.js"></script>
+<script src="/items.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

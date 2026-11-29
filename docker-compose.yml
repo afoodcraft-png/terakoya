@@ -1,0 +1,14 @@
+services:
+  terakoya:
+    build: .
+    container_name: terakoya
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data-store:/app/data-store
+    environment:
+      - PORT=3000
+      - TZ=Asia/Jakarta
+      - DATA_DIR=/app/data-store
+      # - SESSION_SECRET=ganti-dengan-string-acak-panjang   # opsional, kalau tidak diisi akan dibuat otomatis

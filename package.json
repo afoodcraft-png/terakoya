@@ -1,0 +1,14 @@
+{
+  "name": "terakoya",
+  "version": "1.0.0",
+  "description": "Aplikasi belajar bahasa Jepang lokal — Terakoya",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cookie-session": "^2.1.0",
+    "bcryptjs": "^2.4.3"
+  }
+}
